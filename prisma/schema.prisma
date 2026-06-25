@@ -1,0 +1,69 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String           @id @default(cuid())
+  email        String           @unique
+  name         String
+  passwordHash String
+  avatar       String?
+  color        String           @default("#6366f1")
+  createdAt    DateTime         @default(now())
+  documents    DocumentMember[]
+  versions     Version[]
+  sessions     Session[]
+}
+
+model Session {
+  id        String   @id @default(cuid())
+  userId    String
+  token     String   @unique
+  expiresAt DateTime
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model Document {
+  id        String           @id @default(cuid())
+  title     String           @default("Untitled Document")
+  yjsState  Bytes?
+  createdAt DateTime         @default(now())
+  updatedAt DateTime         @updatedAt
+  members   DocumentMember[]
+  versions  Version[]
+}
+
+model DocumentMember {
+  id         String   @id @default(cuid())
+  documentId String
+  userId     String
+  role       Role     @default(VIEWER)
+  joinedAt   DateTime @default(now())
+  document   Document @relation(fields: [documentId], references: [id], onDelete: Cascade)
+  user       User     @relation(fields: [userId], references: [id])
+
+  @@unique([documentId, userId])
+}
+
+model Version {
+  id          String   @id @default(cuid())
+  documentId  String
+  createdById String
+  label       String?
+  yjsSnapshot Bytes
+  summary     String?
+  createdAt   DateTime @default(now())
+  document    Document @relation(fields: [documentId], references: [id], onDelete: Cascade)
+  createdBy   User     @relation(fields: [createdById], references: [id])
+}
+
+enum Role {
+  OWNER
+  EDITOR
+  VIEWER
+}

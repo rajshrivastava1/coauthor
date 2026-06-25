@@ -1,0 +1,68 @@
+# Dependencies
+node_modules/
+hocuspocus-server/node_modules/
+
+# Next.js / Vercel
+.next/
+out/
+.vercel/
+
+# Build output
+dist/
+build/
+hocuspocus-server/dist/
+
+# Environment files - NEVER PUSH
+.env
+.env.*
+!.env.example
+
+hocuspocus-server/.env
+hocuspocus-server/.env.*
+!hocuspocus-server/.env.example
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# TypeScript
+*.tsbuildinfo
+
+# Testing output
+coverage/
+playwright-report/
+test-results/
+
+# Local database files
+*.db
+*.db-journal
+*.sqlite
+*.sqlite3
+prisma/dev.db
+prisma/dev.db-journal
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor files
+.vscode/*
+!.vscode/extensions.json
+.idea/
+
+# Security files
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+
+# Temp / cache
+tmp/
+temp/
+.cache/
+.turbo/

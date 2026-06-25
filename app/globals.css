@@ -1,0 +1,79 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: 222.2 84% 4.9%;
+  --foreground: 210 40% 98%;
+  --border: 217.2 32.6% 17.5%;
+  --input: 217.2 32.6% 17.5%;
+  --ring: 224.3 76.3% 48%;
+  --radius: 0.75rem;
+}
+
+* {
+  @apply border-border;
+}
+
+body {
+  @apply bg-slate-950 text-slate-100 antialiased;
+}
+
+.ProseMirror {
+  outline: none;
+  min-height: calc(100vh - 180px);
+}
+
+.ProseMirror h1 {
+  @apply text-4xl font-bold mb-4 mt-8;
+}
+.ProseMirror h2 {
+  @apply text-3xl font-semibold mb-3 mt-6;
+}
+.ProseMirror h3 {
+  @apply text-2xl font-semibold mb-2 mt-5;
+}
+.ProseMirror p {
+  @apply mb-4 leading-8 text-slate-200;
+}
+.ProseMirror blockquote {
+  @apply border-l-4 border-indigo-500 pl-4 italic text-slate-300;
+}
+.ProseMirror ul {
+  @apply list-disc pl-8 mb-4;
+}
+.ProseMirror ol {
+  @apply list-decimal pl-8 mb-4;
+}
+.ProseMirror code {
+  @apply rounded bg-slate-800 px-1 py-0.5 text-indigo-200;
+}
+.ProseMirror pre {
+  @apply rounded-lg bg-slate-900 p-4 text-slate-100;
+}
+
+.collaboration-cursor__caret {
+  border-left: 2px solid var(--user-color);
+  border-right: 2px solid var(--user-color);
+  margin-left: -1px;
+  margin-right: -1px;
+  pointer-events: none;
+  position: relative;
+  word-break: normal;
+}
+
+.collaboration-cursor__label {
+  background: var(--user-color);
+  border-radius: 3px 3px 3px 0;
+  color: white;
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 600;
+  left: -1px;
+  line-height: normal;
+  padding: 2px 6px;
+  position: absolute;
+  top: -1.4em;
+  user-select: none;
+  white-space: nowrap;
+}
